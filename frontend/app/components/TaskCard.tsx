@@ -172,9 +172,14 @@ export function TaskCard({ task, onUpdate, onDelete, quadrantColor }: TaskCardPr
             <Text style={styles.taskTitle} numberOfLines={2}>
               {task.title}
             </Text>
-            <TouchableOpacity onPress={handleComplete} style={styles.checkButton}>
-              <Ionicons name="checkmark-circle-outline" size={20} color={quadrantColor} />
-            </TouchableOpacity>
+            <View style={styles.taskActions}>
+              <TouchableOpacity onPress={handleComplete} style={styles.actionButton}>
+                <Ionicons name="checkmark-circle-outline" size={20} color="#34C759" />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={handleDelete} style={styles.actionButton}>
+                <Ionicons name="trash-outline" size={18} color="#FF3B30" />
+              </TouchableOpacity>
+            </View>
           </View>
           
           {task.description && (
