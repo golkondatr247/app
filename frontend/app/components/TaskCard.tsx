@@ -279,8 +279,25 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: '#999',
   },
-  editButton: {
-    padding: 2,
+  footerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  footerButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 4,
+    gap: 4,
+  },
+  footerButtonText: {
+    fontSize: 12,
+    color: '#666',
+  },
+  swipeHint: {
+    fontSize: 10,
+    color: '#999',
+    fontStyle: 'italic',
   },
   editInput: {
     fontSize: 14,
