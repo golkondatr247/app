@@ -192,9 +192,13 @@ export function TaskCard({ task, onUpdate, onDelete, quadrantColor }: TaskCardPr
             <Text style={styles.taskDate}>
               {new Date(task.created_at).toLocaleDateString()}
             </Text>
-            <TouchableOpacity onPress={handleEdit} style={styles.editButton}>
-              <Ionicons name="create-outline" size={16} color="#666" />
-            </TouchableOpacity>
+            <View style={styles.footerActions}>
+              <TouchableOpacity onPress={handleEdit} style={styles.footerButton}>
+                <Ionicons name="create-outline" size={16} color="#666" />
+                <Text style={styles.footerButtonText}>Edit</Text>
+              </TouchableOpacity>
+              <Text style={styles.swipeHint}>Swipe → Complete | ← Delete</Text>
+            </View>
           </View>
 
           {/* Swipe Indicators */}
