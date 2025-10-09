@@ -158,6 +158,42 @@ export default function MatrixScreen() {
     return tasks.filter(task => task.quadrant === quadrantId);
   };
 
+  const handleBulkComplete = () => {
+    Alert.alert(
+      'Complete All Tasks',
+      `Are you sure you want to mark all ${tasks.length} active tasks as completed?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { 
+          text: 'Complete All', 
+          onPress: async () => {
+            try {
+              // Complete all tasks in parallel
+              await Promise.all(
+                tasks.map(task => 
+                  fetch(`${API_URL}/tasks/${task.id}`, {
+                    method: 'PUT',
+                    headers: {
+                      'Authorization': `Bearer ${token}`,
+                      'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status: 'completed' }),
+                  })
+                )
+              );
+              fetchTasks();
+              Alert.alert('Success', 'All tasks completed!');
+            } catch (error) {
+              console.error('Error completing tasks:', error);
+              Alert.alert('Error', 'Failed to complete some tasks');
+            }
+          },
+          style: 'default'
+        },
+      ]
+    );
+  };
+
   if (loading) {
     return (
       <SafeAreaView style={styles.container}>
