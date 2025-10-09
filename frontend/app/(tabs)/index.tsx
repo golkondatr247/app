@@ -253,6 +253,26 @@ export default function MatrixScreen() {
         >
           <Ionicons name="add" size={28} color="#fff" />
         </TouchableOpacity>
+
+        {/* Quick Actions Menu */}
+        {tasks.length > 0 && (
+          <View style={styles.quickActions}>
+            <TouchableOpacity
+              style={styles.quickAction}
+              onPress={() => handleBulkComplete()}
+            >
+              <Ionicons name="checkmark-done" size={20} color="#34C759" />
+              <Text style={styles.quickActionText}>Complete All</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.quickAction}
+              onPress={() => Alert.alert('Info', 'Swipe right on tasks to complete, or left to delete')}
+            >
+              <Ionicons name="help-circle" size={20} color="#007AFF" />
+              <Text style={styles.quickActionText}>Help</Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </ScrollView>
 
       <TaskCreationModal
