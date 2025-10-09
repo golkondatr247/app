@@ -42,6 +42,11 @@ export function TaskCard({ task, onUpdate, onDelete, quadrantColor }: TaskCardPr
   const scale = useSharedValue(1);
 
   const handleComplete = () => {
+    // Quick completion without confirmation for better UX
+    onUpdate(task.id, { status: 'completed' });
+  };
+
+  const handleCompleteWithConfirmation = () => {
     Alert.alert(
       'Complete Task',
       'Mark this task as completed?',
