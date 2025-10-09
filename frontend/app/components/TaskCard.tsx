@@ -255,9 +255,12 @@ const styles = StyleSheet.create({
     color: '#1a1a1a',
     lineHeight: 18,
   },
-  checkButton: {
-    padding: 2,
-    marginLeft: 8,
+  taskActions: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  actionButton: {
+    padding: 4,
   },
   taskDescription: {
     fontSize: 12,
