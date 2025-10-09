@@ -12,6 +12,8 @@ import Animated, {
   useSharedValue, 
   useAnimatedStyle, 
   withTiming,
+  withSpring,
+  withSequence,
   runOnJS,
 } from 'react-native-reanimated';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
